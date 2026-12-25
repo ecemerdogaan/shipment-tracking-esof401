@@ -1,0 +1,116 @@
+{
+  "uid": "shipment-overview",
+  "title": "Shipment Tracking API - Ecem Erdogan - 20252022004",
+  "schemaVersion": 39,
+  "version": 2,
+  "refresh": "5s",
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "tags": [
+    "ESOF401",
+    "Shipment"
+  ],
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "HTTP Request Count",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "shipment-prometheus"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "shipment-prometheus"
+          },
+          "expr": "sum by (code) (http_requests_received_total{job=\"shipment-api\",endpoint=\"/api/shipments\"})",
+          "legendFormat": "HTTP {{code}}",
+          "range": true
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Average Response Time",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "shipment-prometheus"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "shipment-prometheus"
+          },
+          "expr": "sum(rate(http_request_duration_seconds_sum{endpoint=\"/api/shipments\"}[1m])) / sum(rate(http_request_duration_seconds_count{endpoint=\"/api/shipments\"}[1m]))",
+          "legendFormat": "Average latency",
+          "range": true
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "HTTP Error Count",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "shipment-prometheus"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 24,
+        "x": 0,
+        "y": 9
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "shipment-prometheus"
+          },
+          "expr": "sum by (code) (http_requests_received_total{job=\"shipment-api\",code=~\"4..|5..\"})",
+          "legendFormat": "HTTP {{code}}",
+          "range": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+apiVersion: 1
+
+datasources:
+  - name: Shipment Prometheus
+    type: prometheus
+    uid: shipment-prometheus
+    orgId: 1
+    access: proxy
+    url: http://prometheus:9090
+    editable: true

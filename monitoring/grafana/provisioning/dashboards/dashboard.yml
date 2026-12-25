@@ -1,0 +1,10 @@
+apiVersion: 1
+
+providers:
+  - name: Shipment Dashboards
+    orgId: 1
+    folder: ESOF401
+    type: file
+    updateIntervalSeconds: 10
+    options:
+      path: /var/lib/grafana/dashboards

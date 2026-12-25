@@ -89,3 +89,58 @@ demonstration only and should be disabled outside testing.
 ```bash
 docker compose down
 ```
+
+## Centralized Logging - Bonus
+
+Grafana Alloy discovers the Shipment Tracking API container
+and forwards its structured JSON logs to Grafana Loki.
+
+Open Grafana Explore and select Shipment Loki as the data source.
+
+All application logs:
+
+```logql
+{service="shipment-api"}
+```
+
+Error logs:
+
+```logql
+{service="shipment-api"} | json | LogLevel="Error"
+```
+
+Warning logs:
+
+```logql
+{service="shipment-api"} | json | LogLevel="Warning"
+```
+
+## Grafana Dashboard
+
+Username: admin
+
+Use the password generated in the local .env file.
+
+The dashboard and data sources are provisioned automatically.
+
+Dashboard address:
+http://localhost:3000/d/shipment-overview
+
+## Demonstration
+
+The application supports controlled HTTP 500 errors when
+DEMO_ERRORS is enabled for local demonstration.
+
+To generate an error:
+
+```bash
+curl 'http://localhost:5080/api/shipments?simulateError=true'
+```
+
+## Security and Limitations
+
+Credentials are stored locally in an ignored .env file.
+Services exposed to the host are restricted to localhost.
+The Docker socket is used by Alloy for local log collection.
+Loki uses temporary local storage for this educational demo.
+
